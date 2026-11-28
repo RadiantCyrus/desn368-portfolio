@@ -1,23 +1,21 @@
 <!DOCTYPE html>
-<form action="https://api.web3forms.com/submit" method="POST">
-  <input type="hidden" name="access_key" value="6d87b5f3-07aa-4c9b-ad36-b7531a759487">
-  <input type="text" name="name" required>
-  <input type="email" name="email" required>
-  <textarea name="message" required></textarea>
-  <button type="submit">Submit</button>
-</form>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Get in Touch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Arapey&family=Kumbh+Sans:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./style.css">
 </head>
 <body>
     <main>
         <h1>Get in Touch</h1>
 
-        <form>
+        <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="6d87b5f3-07aa-4c9b-ad36-b7531a759487">
+
             <div class="form-field">
                 <label for="name">Your name</label>
                 <input type="text" id="name" name="name" autocomplete="name" required>

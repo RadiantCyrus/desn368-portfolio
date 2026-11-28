@@ -1,7 +1,16 @@
+/* Type and color from the Styles page in Figma */
 :root {
-  --bg: #fffaf0;
-  --text: #1f2933;
-  --accent: #c2410c;
+  --color-background: #F4F1EC;
+  --color-text: #232323;
+  --color-accent: #A84A1F;
+  --color-secondary: #62594F;
+  --color-success: #2A7548;
+
+  --font-heading: "Arapey", Georgia, serif;
+  --font-body: "Kumbh Sans", Arial, sans-serif;
+
+  --size-h1: 40px;
+  --size-body: 16px;
 }
 
 * {
@@ -10,20 +19,45 @@
 
 body {
   margin: 0;
-  padding: 2rem 1rem;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Georgia, serif;
-  font-size: 18px;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  line-height: 1.6;
 }
 
-form {
-  max-width: 32rem;
+main {
+  padding: 56px 20px;
+}
+
+h1 {
+  margin: 0 0 24px;
+  font-family: var(--font-heading);
+  font-size: var(--size-h1);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+/* Contact form: a label above each field, then the button */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  max-width: 560px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
 }
 
 label {
-  display: block;
-  margin-bottom: 0.25rem;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 input,
@@ -35,19 +69,75 @@ button {
 input,
 textarea {
   width: 100%;
-  padding: 0.75rem;
-  border: 2px solid var(--text);
-  background: white;
-  color: var(--text);
+  padding: 0 16px;
+  border: 1px solid var(--color-secondary);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text);
 }
 
-input:focus,
-textarea:focus,
-button:focus {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
+input {
+  height: 52px;
+}
+
+textarea {
+  min-height: 140px;
+  padding: 14px 16px;
+  resize: vertical;
+}
+
+/* Focus: the 2px accent outline a visitor sees when they click into a field */
+input:focus-visible,
+textarea:focus-visible {
+  border-color: var(--color-accent);
+  outline: 2px solid var(--color-accent);
+  outline-offset: -1px;
 }
 
 button {
-  font: inherit;
+  padding: 14px 28px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--color-accent);
+  color: var(--color-background);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 200ms ease, transform 200ms ease;
+}
+
+/* Transition from Specs: background goes from accent to text, button lifts 2px */
+button:hover,
+button:focus-visible {
+  background: var(--color-text);
+  transform: translateY(-2px);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: background-color 200ms ease;
+  }
+
+  button:hover,
+  button:focus-visible {
+    transform: none;
+  }
+}
+
+/* Breakpoint from Specs: 640px and wider uses the Desktop sizes */
+@media (min-width: 640px) {
+  :root {
+    --size-h1: 64px;
+    --size-body: 18px;
+  }
+
+  main {
+    padding: 96px 80px;
+  }
 }
